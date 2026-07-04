@@ -1,10 +1,10 @@
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { GoogleGenAI } = require('@google/genai');
 const env = require('../config/env');
 
 let client = null;
 function getClient() {
   if (!env.gemini.apiKey) return null;
-  if (!client) client = new GoogleGenerativeAI(env.gemini.apiKey);
+  if (!client) client = new GoogleGenAI({ apiKey: env.gemini.apiKey });
   return client;
 }
 
@@ -69,9 +69,9 @@ function buildSystemInstruction(properties) {
  * @returns {Promise<{text: string, aiPowered: boolean}>}
  */
 async function getChatReply(message, history = [], properties = []) {
-  const genAI = getClient();
+  const ai = getClient();
 
-  if (!genAI) {
+  if (!ai) {
     return {
       text:
         "I'm currently running without my AI connection configured. Please call or WhatsApp us at " +
@@ -81,24 +81,21 @@ async function getChatReply(message, history = [], properties = []) {
   }
 
   try {
-    const model = genAI.getGenerativeModel({
+    const chat = ai.chats.create({
       model: env.gemini.model,
-      systemInstruction: buildSystemInstruction(properties)
-    });
-
-    const chat = model.startChat({
       history: history
         .filter((h) => h && h.text)
         .slice(-12)
         .map((h) => ({ role: h.role === 'model' ? 'model' : 'user', parts: [{ text: h.text }] })),
-      generationConfig: {
+      config: {
+        systemInstruction: buildSystemInstruction(properties),
         maxOutputTokens: 400,
         temperature: 0.6
       }
     });
 
-    const result = await chat.sendMessage(message);
-    const text = result.response.text().trim();
+    const result = await chat.sendMessage({ message });
+    const text = (result.text || '').trim();
 
     return { text: text || "Sorry, I didn't quite catch that — could you rephrase?", aiPowered: true };
   } catch (err) {

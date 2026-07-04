@@ -14,7 +14,7 @@ Backend-only REST API for the Neristay short let apartment website (Abuja, Niger
 
 ## Tech Stack
 
-Node.js, Express, MongoDB (Mongoose), JWT, bcrypt, Google Generative AI SDK (Gemini), Nodemailer.
+Node.js, Express, MongoDB (Mongoose), JWT, bcrypt, Google Gen AI SDK (`@google/genai`, Gemini), Nodemailer.
 
 ## Project Structure
 
@@ -105,7 +105,7 @@ GET /api/health
 | `ADMIN_EMAIL` | Recommended | Email for the auto-created first admin account |
 | `ADMIN_PASSWORD` | Recommended | Password for the auto-created first admin account (change after first login) |
 | `GEMINI_API_KEY` | Recommended | Google Gemini API key — without it, `/api/chat` returns a polite fallback message instead of an AI reply |
-| `GEMINI_MODEL` | No | Gemini model name (default `gemini-2.0-flash`) |
+| `GEMINI_MODEL` | No | Gemini model name (default `gemini-2.5-flash`) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | No | SMTP credentials for booking email notifications (optional feature) |
 | `NOTIFY_EMAIL_FROM`, `NOTIFY_EMAIL_TO` | No | From/to addresses for booking notification emails |
 | `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX` | No | General API rate limit window/threshold |
